@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>천마: 복수자들 방송 기획안</title>
+<style>
+  :root {
+    --ink: #1c1916;
+    --paper: #f6f1e8;
+    --card: #fffdf8;
+    --line: #e4d9c8;
+    --red: #8e2a24;
+    --gold: #8a6a32;
+    --muted: #6d645b;
+    --ok: #2d5a45;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #241e1a;
+    color: var(--ink);
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 80px; }
+  header.top {
+    background: var(--paper);
+    border: 1px solid #d9cbb8;
+    padding: 28px 28px 22px;
+  }
+  .eyebrow {
+    color: var(--red);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+  }
+  h1 { font-size: 30px; line-height: 1.3; margin: 8px 0 10px; font-weight: 800; }
+  .lead { margin: 0; color: #3d3833; }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: #1c1916;
+    padding: 10px 0;
+    margin: 0 -2px;
+  }
+  nav a {
+    color: #f6f1e8;
+    text-decoration: none;
+    border: 1px solid #5c5148;
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+  nav a:hover { background: var(--red); border-color: var(--red); }
+  section.class, #overview, #spend { scroll-margin-top: 56px; }
+  section.class {
+    background: var(--card);
+    margin-top: 18px;
+    border: 1px solid #d9cbb8;
+  }
+  .plate { margin: 0; background: #0e0c0b; }
+  .plate img { display: block; width: 100%; height: auto; }
+  figcaption {
+    background: #2a241f;
+    color: #d9cfc3;
+    font-size: 12px;
+    padding: 8px 16px;
+  }
+  .body { padding: 8px 26px 28px; }
+  h2 { font-size: 26px; margin: 22px 0 6px; }
+  h3 { font-size: 17px; margin: 26px 0 8px; border-top: 1px solid var(--line); padding-top: 16px; }
+  .pos { color: var(--gold); font-weight: 700; margin: 0 0 12px; }
+  .conclusion {
+    background: #f8f3ea;
+    border-left: 4px solid var(--red);
+    padding: 12px 14px;
+    margin: 12px 0 18px;
+  }
+  .conclusion strong { display: block; margin-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0 4px; }
+  th, td { border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; padding: 8px 8px; }
+  th { color: var(--muted); font-weight: 700; font-size: 12px; }
+  .schools { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .school { border: 1px solid var(--line); padding: 12px 14px; background: #fffcf7; }
+  .school.pick { border-color: #c4a574; }
+  .school h4 { margin: 0 0 6px; font-size: 16px; }
+  .tag { display: inline-block; font-size: 12px; padding: 1px 6px; margin-left: 6px; background: #efe6d6; color: var(--gold); }
+  .tag.no { background: #f3e4e2; color: var(--red); }
+  ol.combo { margin: 8px 0 0; padding-left: 20px; }
+  ol.combo li { margin: 4px 0; }
+  .note { color: var(--muted); font-size: 13px; }
+  .kicker { margin: 14px 0 0; color: var(--ok); font-size: 12px; font-weight: 700; letter-spacing: 0.04em; }
+  .extra {
+    margin: 8px 0 4px;
+    background: #f3efe6;
+    border: 1px dashed #c4b59a;
+    padding: 4px 14px 14px;
+  }
+  .extra h3 { border-top: 0; }
+  .extra ul { margin: 8px 0 0; padding-left: 18px; }
+  .extra li { margin: 4px 0; }
+  .overview { width: 100%; background: var(--card); border: 1px solid #d9cbb8; margin-top: 16px; }
+  .overview td:first-child { font-weight: 700; white-space: nowrap; }
+  .warn { color: var(--red); }
+  .origin, .mapnote { scroll-margin-top: 56px; }
+  .origin .body { background: var(--paper); border: 1px solid #d9cbb8; margin-top: 0; }
+  .icons { display: flex; flex-wrap: wrap; gap: 8px 6px; margin: 8px 0 4px; }
+  .icons figure { width: 86px; margin: 0; }
+  .icons img {
+    width: 72px; height: 72px; border-radius: 50%; display: block; margin: 0 auto;
+    background: #101820; object-fit: contain;
+  }
+  .nm {
+    display: inline-flex; align-items: center; gap: 6px; font-weight: 700;
+    white-space: normal;
+  }
+  .nm img {
+    width: 28px; height: 28px; border-radius: 50%; object-fit: contain;
+    background: #101820; flex: 0 0 auto;
+  }
+  .nm img.dia, .icons img.dia { border-radius: 4px; background: #1a2c44; }
+  tr.passive td { background: #f7f3ea; }
+  .skillset { display: grid; gap: 14px; margin: 8px 0 4px; }
+  .skillcard {
+    border: 1px solid #d9cbb8;
+    background: #fffdf8;
+    padding: 12px 14px 12px;
+  }
+  .skillhead {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  }
+  .skillcard .coef { color: var(--muted); font-size: 13px; text-align: right; flex: 0 1 240px; }
+  .skillcard .do { margin: 6px 0 0; }
+  .passbox {
+    margin-top: 10px;
+    padding: 8px 10px;
+    background: #f7f3ea;
+    border-left: 3px solid #c4a574;
+  }
+  .iconpair {
+    display: flex; gap: 6px;
+    padding: 6px;
+    border: 1px solid var(--line);
+    background: #fffdf8;
+  }
+  .icons figcaption {
+    background: transparent; color: #3d3833; text-align: center;
+    font-size: 12px; line-height: 1.3; padding: 4px 0 0;
+  }
+  .icons .mini { display: block; color: var(--gold); font-size: 11px; }
+  .tree { margin: 12px 0 0; }
+  .tree img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  .tree figcaption { background: transparent; color: var(--muted); padding: 6px 0 0; }
+  .gloss {
+    margin: 8px 0 0; background: #f7f3ea; border: 1px solid #d9cbb8;
+    padding: 10px 12px 12px; font-size: 13px; line-height: 1.6;
+  }
+  .gloss strong { display: block; margin-bottom: 4px; }
+  .gloss p { margin: 0 0 6px; }
+  .gloss p:last-child { margin: 0; }
+  .videos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+  .video { background: #1c1916; }
+  .video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
+  .video p { color: #d9cfc3; font-size: 12px; margin: 0; padding: 8px 10px 10px; }
+  a.out { color: var(--red); }
+  @media (max-width: 720px) {
+    .schools, .videos { grid-template-columns: 1fr; }
+    .body { padding: 8px 14px 22px; }
+    header.top { padding: 20px 16px; }
+    h1 { font-size: 24px; }
+    table { display: block; overflow-x: auto; }
+    .skillhead { flex-direction: column; gap: 4px; }
+    .skillcard .coef { text-align: left; flex-basis: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">방송 기획안</div>
+    <h1>천마: 복수자들<br>다섯 클래스 공략</h1>
+    <p class="lead">다섯 클래스의 스킬 계수, 스킬 구성, 연속기, 유파를 모아 보여주는 페이지입니다. 스킬 계수값(%)의 앞숫자는 초기, 뒷숫자는 만렙 효과입니다.</p>
+  </header>
+
+  <nav>
+    <a href="#overview">한눈에</a>
+    <a href="#geomma">검마</a>
+    <a href="#jusul">주술마</a>
+    <a href="#yakho">약호</a>
+    <a href="#gwang">광승</a>
+    <a href="#honma">혼마</a>
+    <a href="#spend">무과금·소과금</a>
+  </nav>
+
+  <table class="overview" id="overview">
+    <thead>
+      <tr><th>클래스</th><th>거리</th><th>역할</th><th>추천</th><th>한 줄</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><a href="#geomma">검마</a></td><td>근거리</td><td>딜</td><td>장검</td><td>검의 중첩 시스템으로 강화된 플레이. 단, 원거리 능력이 매우 약함.</td></tr>
+      <tr><td><a href="#jusul">주술마</a></td><td>원거리</td><td>법사</td><td>PvP 적멸 / 던전 동현</td><td>음으로 제어하고 양으로 터뜨리는 플레이. 단, 조작 난도가 높음.</td></tr>
+      <tr><td><a href="#yakho">약호</a></td><td>근·중거리</td><td>힐, 단일 딜</td><td>힐은 제세 / 딜은 혹심</td><td>영력으로 힐과 단일 딜을 오가는 플레이. 단, 힐 전용은 아님.</td></tr>
+      <tr><td><a href="#gwang">광승</a></td><td>근거리</td><td>탱커</td><td>딜탱 명왕 / 순수 탱 보제</td><td>점프로 붙어 적을 모으는 탱커 플레이. 단, 어그로는 몬스터 한정.</td></tr>
+      <tr><td><a href="#honma">혼마</a></td><td>원거리</td><td>물리 자객</td><td>던전 명살 / 1대1 쇄혼</td><td>귀신의 힘을 채워 한동안 강해지는 플레이. 단, 회복이 매우 적음.</td></tr>
+    </tbody>
+  </table>
+
+  <section class="class" id="geomma">
+    <figure class="plate">
+      <img src="images/class-geomma.jpg?v=18" alt="검마 대표 이미지. 물리·근거리.">
+      <figcaption>검마. 물리·근거리 대표 이미지입니다.</figcaption>
+    </figure>
+    <div class="body">
+      <h2>검마</h2>
+      <p class="pos">근거리 딜 · 추천 장검 · 노검은 보조</p>
+      <div class="conclusion">
+        <strong>검마 클래스 방송에서 설명</strong>
+        근접에서 검의를 중첩시켜 한 번에 터뜨리는 딜러입니다. 유파는 장검과 노검이 있습니다. 장검은 검진을 깔고 지속 딜을 넣는 쪽이고, 노검은 이동기 쿨을 돌려 주는 보조라 PVP는 장검을 추천합니다. 원거리는 매우 약합니다. 콤보는 백홍관일(돌진)로 거리를 맞추고, 한망조야(딜)로 검의를 쌓은 다음 검영유흔(딜)으로 지속 딜, 용연변신(검진)으로 방어를 깎고, 장검이면 육합독존으로 마무리합니다. 연속기 마지막 육합독존은 장검으로 찍어 둔 캐릭터에서만 나갑니다. 이 콤보와 타이밍을 숙달하면 최대 성능을 발휘할 수 있습니다. 경쾌한 콤보 조작 손맛을 중요시하는 유저분들에게 추천합니다. 소과금은 첫 충전, 소액 패키지, 월정액, 일일 특가처럼 초반 전투력을 올리는 선에서 쾌적한 플레이가 될 것 같습니다. 무과금으로 플레이해 볼 수 있지만 기대치는 낮은 편에 속하는 클래스입니다.
+      </div>
+
+      <h3>기본 스킬</h3>
+      <p class="note">피해 계수는 자신 공격력 기준. 화면에 나온 레벨의 스킬 효과입니다.</p>
+      <div class="skillset">
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img class="dia" src="images/icons/geomma-geomui.png?v=1" alt="">검의</span>
+            <span class="coef">1레벨. 패시브 스킬.</span>
+          </div>
+          <p class="do">일부 스킬이 적에게 적중하면 자신에게 검의 효과를 부여한다. 검의는 일부 스킬의 효과를 강화하며, 최대 3스택까지 적용된다.</p>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/geomma-hanmang.png?v=8" alt="">한망조야(딜)</span>
+            <span class="coef">1레벨. 공격력 120%. 호흡 조절 6초.</span>
+          </div>
+          <p class="do">회전하며 전방의 작은 범위에 있는 적을 공격해 공격력의 120%에 해당하는 피해를 입히고, 적에게 적중하면 검의 1스택을 획득한다</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/geomma-hanmang-plus.png?v=1" alt="">한망조야+</span>
+              <span class="coef">0레벨. 물리 방어 무시 6% → 30%.</span>
+            </div>
+            <p class="do">패시브 스킬. 한망조야가 주는 피해가 대상의 6% 물리 방어를 무시. 최대 레벨: 한망조야가 주는 피해가 대상의 30% 물리 방어를 무시</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/geomma-geomyeong.png?v=8" alt="">검영유흔(딜)</span>
+            <span class="coef">1레벨. 공격력 160%. 호흡 조절 8초.</span>
+          </div>
+          <p class="do">검기를 방출하여 전방 직사각형 범위의 적을 공격하며, 자신의 공격력의 160%에 해당하는 피해를 입힌다. 적에게 명중 시 검의 1스택을 획득한다.</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/geomma-geomyeong-plus.png?v=1" alt="">검영유흔+</span>
+              <span class="coef">0레벨. 공격력 10% → 50%, 4초.</span>
+            </div>
+            <p class="do">패시브 스킬. 검영유흔 스킬 시전 시 자신의 공격력 10% 향상, 4초간 지속. 최대 레벨: 검영유흔 스킬 시전 시 자신의 공격력 50% 향상, 4초간 지속</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/geomma-bugwang.png?v=8" alt="">부광의흔적(광역공격)</span>
+            <span class="coef">1레벨. 공격 220%. 호흡 조절 16초.</span>
+          </div>
+          <p class="do">모든 검의를 소모하여 대상 및 주변 적군에게 자신의 공격 220%의 피해를 입힙니다. 소모한 검의가 많을수록 피해가 증가하며, 최대 40%까지 추가 피해가 증가합니다.</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/geomma-bugwang-plus.png?v=1" alt="">부광의흔적+</span>
+              <span class="coef">0레벨. 피해 4% → 20%.</span>
+            </div>
+            <p class="do">패시브 스킬. 부광의 흔적이 입히는 피해 4% 증가. 최대 레벨: 부광의 흔적이 입히는 피해 20% 증가</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/geomma-baekhong.png?v=8" alt="">백홍관일(돌진)</span>
+            <span class="coef">1레벨. 공격력 100%. 호흡 조절 10초.</span>
+          </div>
+          <p class="do">지정한 방향으로 돌진하여 경로상의 적에게 공격력의 100%에 해당하는 피해를 입히고, 3초 동안 이동 속도 80% 감소 효과를 부여한다.</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/geomma-baekhong-plus.png?v=1" alt="">백홍관일+</span>
+              <span class="coef">0레벨. 이동 속도 10% → 50%, 4초.</span>
+            </div>
+            <p class="do">패시브 스킬. 백홍관일 스킬 시전 후 자신의 이동 속도 10% 향상, 4초간 지속. 최대 레벨: 백홍관일 스킬 시전 후 자신의 이동 속도 50% 향상, 4초간 지속</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/geomma-yongyeon.png?v=8" alt="">용연변신(검진)</span>
+            <span class="coef">0레벨. 공격 190%. 호흡 조절 14초.</span>
+          </div>
+          <p class="do">모든 검의를 소모해 대상 지역에 [용연]검진을 소환하고, 자신의 공격 190%의 피해를 줍니다. 동시에 검진 범위 내 적군에게 지속적으로 물리 방어 감소 효과를 부여하며, 검의 1중첩당 물리 방어력이 5%씩 감소합니다.</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/geomma-yongyeon-plus.png?v=1" alt="">용연변신+</span>
+              <span class="coef">0레벨. 중첩당 방어 감소 6% → 10%.</span>
+            </div>
+            <p class="do">패시브 스킬. 용연변신 스킬의 검의 1중첩당 물리 방어 감소 효과 6%로 증가. 최대 레벨: 용연변신 스킬의 검의 1중첩당 물리 방어 감소 효과 10%로 증가</p>
+          </div>
+        </article>
+      </div>
+
+      <h3>유파</h3>
+      <div class="schools">
+        <article class="school pick">
+          <h4>장검 <span class="tag">PvP 추천</span></h4>
+          <p><span class="nm"><img src="images/icons/geomma-yukhap.png?v=7" alt="">육합독존</span>. 자신을 따라다니는 검진이 7초 동안 240% → 312%. 검진을 깔면 물리 피해와 피해 감면 6%가 7초. 공격 시 30% 확률로 침묵·무장 해제 면역. 용연과 육합 안에 있으면 검진 시간이 줄지 않습니다. 30초에 1회.</p>
+        </article>
+        <article class="school">
+          <h4>노검 <span class="tag no">비추천</span></h4>
+          <p><span class="nm"><img src="images/icons/geomma-geomcham.png?v=7" alt="">검참음양</span>. 전방 180%, 적중 시 백홍관일(돌진) 쿨이 돌아오고 검의 1중첩. 공격 시 30% 확률로 검의 3중첩, 속박·감속·회피 봉인 면역, 스킬 피해 23%가 5초에 걸쳐 감소. 30초에 1회.</p>
+        </article>
+      </div>
+
+      <h3>연속기</h3>
+      <ol class="combo">
+        <li><span class="nm"><img src="images/icons/geomma-baekhong.png?v=8" alt="">백홍관일(돌진)</span>로 붙거나 피한다.</li>
+        <li><span class="nm"><img src="images/icons/geomma-hanmang.png?v=8" alt="">한망조야(딜)</span>로 검의를 쌓는다.</li>
+        <li><span class="nm"><img src="images/icons/geomma-geomyeong.png?v=8" alt="">검영유흔(딜)</span>으로 지속 딜.</li>
+        <li><span class="nm"><img src="images/icons/geomma-yongyeon.png?v=8" alt="">용연변신(검진)</span>으로 방어를 깎는다.</li>
+        <li><span class="nm"><img src="images/icons/geomma-yukhap.png?v=7" alt="">육합독존</span>. 장검 전용.</li>
+      </ol>
+      <p>이동기를 먼저 쓰면 결정적인 순간에 쿨이 없을 수 있어, 순서를 지켜 씁니다.</p>
+
+      <h3>장비</h3>
+      <p>무기는 공격력과 공격 보너스. 다른 부위와 신격은 공격 신격, 크리티컬, 피해 버프. 딜 직업 공통 우선순위입니다.</p>
+
+      <h3>장비 세련과 옵션 우선순위</h3>
+      <p>무기 부위(전 딜 공용): 공격력과 공격 보너스 옵션을 우선 세련해 기본 피해를 직접 키우세요. 고급 무기에 공격 보너스가 뜨면 딜 상한이 뚜렷하게 올라갑니다.</p>
+      <p>검마(딜 포지션): 무기에 공격을 몰아주는 것 외에, 다른 부위와 신격은 공격 신격을 우선 선택해 크리티컬과 피해 버프를 추구하세요.</p>
+
+      <div class="extra">
+        <h3>스킬 화면</h3>
+        <div class="icons">
+          <figure><img class="dia" src="images/icons/geomma-geomui.png?v=1" alt="검의 아이콘"><figcaption>검의<span class="mini">패시브</span></figcaption></figure>
+          <div class="iconpair">
+            <figure><img src="images/icons/geomma-hanmang.png?v=8" alt="한망조야(딜) 아이콘"><figcaption>한망조야(딜)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/geomma-hanmang-plus.png?v=1" alt="한망조야+ 아이콘"><figcaption>한망조야+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/geomma-geomyeong.png?v=8" alt="검영유흔(딜) 아이콘"><figcaption>검영유흔(딜)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/geomma-geomyeong-plus.png?v=1" alt="검영유흔+ 아이콘"><figcaption>검영유흔+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/geomma-bugwang.png?v=8" alt="부광의흔적(광역공격) 아이콘"><figcaption>부광의흔적(광역공격)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/geomma-bugwang-plus.png?v=1" alt="부광의흔적+ 아이콘"><figcaption>부광의흔적+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/geomma-baekhong.png?v=8" alt="백홍관일(돌진) 아이콘"><figcaption>백홍관일(돌진)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/geomma-baekhong-plus.png?v=1" alt="백홍관일+ 아이콘"><figcaption>백홍관일+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/geomma-yongyeon.png?v=8" alt="용연변신(검진) 아이콘"><figcaption>용연변신(검진)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/geomma-yongyeon-plus.png?v=1" alt="용연변신+ 아이콘"><figcaption>용연변신+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <figure><img src="images/icons/geomma-yukhap.png?v=7" alt="육합독존 아이콘"><figcaption>육합독존<span class="mini">장검</span></figcaption></figure>
+          <figure><img src="images/icons/geomma-geomcham.png?v=7" alt="검참음양 아이콘"><figcaption>검참음양<span class="mini">노검</span></figcaption></figure>
+          <figure><img src="images/icons/geomma-geoma.png?v=7" alt="검아양망 아이콘"><figcaption>검아양망<span class="mini">노검 패시브</span></figcaption></figure>
+          <figure><img src="images/icons/geomma-ingeom.png?v=7" alt="인검합일 아이콘"><figcaption>인검합일<span class="mini">장검 패시브</span></figcaption></figure>
+        </div>
+        <figure class="tree">
+          <img src="images/trees/geomma-screen.jpg?v=1" alt="검마 레벨업 스킬 화면">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="class" id="jusul">
+    <figure class="plate">
+      <img src="images/class-jusul.jpg?v=18" alt="주술마 대표 이미지. 마법·원거리.">
+      <figcaption>주술마. 마법·원거리 대표 이미지입니다.</figcaption>
+    </figure>
+    <div class="body">
+      <h2>주술마</h2>
+      <p class="pos">원거리 법사 · PVP 적멸 · 던전 동현</p>
+      <div class="conclusion">
+        <strong>주술마 클래스 방송에서 설명</strong>
+        원거리에서 음양 암경을 쌓아 제어하거나 터뜨리는 법사형 클래스 입니다. 유파는 적멸과 동현이 있습니다. 적멸은 양 암경을 끝까지 겹쳐 터뜨리는 대전 딜이고, 동현은 태극승풍(딜) 자리에 양의속박(흡착)을 넣어 적을 모으는 던전 운영이라 PVP는 적멸을 추천합니다. 조작 난이도가 높고, 근접이 붙으면 대처가 쉽지 않아 거리를 벌려주는 컨트롤이 필요합니다. 콤보는 허공어풍(순간이동)으로 거리를 벌리고, 신검어뢰(광역공격)로 침묵을 건 뒤 태극승풍(딜), 타오르는 불길(광역공격), 불빛유성으로 양 암경을 쌓아 마무리합니다. 주술마는 조작과 피해 세팅이 중요하고 컨트롤에 따라 캐릭의 성능이 달라지게 때문에 컨트롤에 자신있는분들께 추천합니다.
+      </div>
+
+      <h3>기본 스킬</h3>
+      <div class="skillset">
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img class="dia" src="images/icons/jusul-eumyang.png?v=2" alt="">음양</span>
+            <span class="coef">1레벨. 패시브 스킬.</span>
+          </div>
+          <p class="do">주술마 스킬은 적에게 음양의 기운을 부여. [음]의 기운이 5회 중첩되면 적에게 2초간 기운 혼란(침묵, 감속)을 부여하고, 기운 혼란 발동 후 8초간 [음]의 기운 면역. [양]의 기운이 5회 중첩되면 적에게 열화분신을 부여하고, 자신의 공격력 150%의 피해를 부여</p>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/jusul-taegeuk.png?v=8" alt="">태극승풍(딜)</span>
+            <span class="coef">1레벨. 공격력 100%. 호흡 조절 6초.</span>
+          </div>
+          <p class="do">짧은 시전 후 팔괘부로 전방의 적을 공격하며, 자신의 공격력 100%의 피해 부여. 명중 시 50% 확률로 3초간 마법 방어 5% 감소. 스킬 명중 시 80% 확률로 [양]의 기운 부여</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/jusul-taegeuk-plus.png?v=2" alt="">태극승풍+</span>
+              <span class="coef">0레벨. 방어 감소 7% → 15%.</span>
+            </div>
+            <p class="do">패시브 스킬. 태극승풍의 방어 감소 효과가 7%로 상승. 최대 레벨: 태극승풍의 방어 감소 효과가 15%로 상승</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/jusul-yangui.png?v=8" alt="">양의속박(흡착)</span>
+            <span class="coef">1레벨. 공격력 150%. 호흡 조절 8초.</span>
+          </div>
+          <p class="do">선택된 대상 지역 내 적에게 자신의 공격력 150%의 피해를 주고, 적들을 스킬 중심으로 끌어모은다. 스킬을 타격마다 30% 확률로 [음] 암경을 부여한다</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/jusul-yangui-plus.png?v=2" alt="">양의속박+</span>
+              <span class="coef">0레벨. 피해 4% → 20%.</span>
+            </div>
+            <p class="do">패시브 스킬. 양의속박 스킬이 주는 피해 4% 향상. 최대 레벨: 양의속박 스킬이 주는 피해 20% 향상</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/jusul-singeom.png?v=8" alt="">신검어뢰(광역공격)</span>
+            <span class="coef">1레벨. 공격력 180%. 호흡 조절 14초.</span>
+          </div>
+          <p class="do">법검으로 천둥을 불러 지정 지역 내 적에게 자신의 공격력 180% 피해 부여. 스킬 명중 시 [음]의 기운 부여</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/jusul-singeom-plus.png?v=2" alt="">신검어뢰+</span>
+              <span class="coef">0레벨. 침묵 1초 → 3초.</span>
+            </div>
+            <p class="do">패시브 스킬. 신검어뢰 스킬이 적을 명중하면 [부주술·묵] 부여: 적을 1초간 침묵(스킬 사용 불가). 최대 레벨: 신검어뢰 스킬이 적을 명중하면 [부주술·묵] 부여: 적을 3초간 침묵(스킬 사용 불가)</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/jusul-heogong.png?v=8" alt="">허공어풍(순간이동)</span>
+            <span class="coef">1레벨. 공격력 125%. 호흡 조절 13초.</span>
+          </div>
+          <p class="do">지정 위치로 순간이동하고, 자신의 디버프 제거("해제 불가" 효과 제외). 15m 내 선택한 대상에게 자신의 공격력 125%의 피해 부여. 스킬 시전 후 5초간 자신의 공격력 7% 향상. 또한 5초 내 다음에 증가하는 음양의 기운 중첩 +1</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/jusul-heogong-plus.png?v=2" alt="">빙허어풍+</span>
+              <span class="coef">0레벨. 이동 속도 6% → 30%, 3초.</span>
+            </div>
+            <p class="do">패시브 스킬. 허공어풍 스킬 시전 후 자신의 이동 속도 6% 향상, 3초간 지속. 최대 레벨: 허공어풍 스킬 시전 후 자신의 이동 속도 30% 향상, 3초간 지속</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/jusul-bulgil.png?v=8" alt="">타오르는 불길(광역공격)</span>
+            <span class="coef">0레벨. 공격력 215%. 호흡 조절 16초.</span>
+          </div>
+          <p class="do">점성분도로 대상 지역에 낙성을 소환해 지정 지역 내 적에게 자신의 공격력 215%의 피해를 주고, 대상에게 1회 [성화] 효과 부여. 스킬 명중 시 [양]의 기운 부여. [성화]: 중첩마다 5초간 초당 자신의 공격력 10%의 피해 부여. 최대 5회 중첩</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/jusul-bulgil-plus.png?v=2" alt="">타오르는 불길+</span>
+              <span class="coef">0레벨. 추가 명중마다 1% → 5%, 최대 5% → 25%.</span>
+            </div>
+            <p class="do">패시브 스킬. 타오르는 불길 스킬이 적을 1명 더 명중할 때마다 피해 1% 향상. 최대 5%. 최대 레벨: 타오르는 불길 스킬이 적을 1명 더 명중할 때마다 피해 5% 향상. 최대 25%</p>
+          </div>
+        </article>
+      </div>
+
+      <h3>유파</h3>
+      <div class="schools">
+        <article class="school pick">
+          <h4>적멸 <span class="tag">PvP</span></h4>
+          <p><span class="nm"><img src="images/icons/jusul-bulbit.png?v=7" alt="">불빛유성</span>. 대상 지역 240% → 321%. 적중마다 30%로 성화, 양 암경 1중첩. 양 암경이 끝나면 공격력 200% 피해로 강화되고, 성화 1중첩마다 15%가 더해진다. 추가 피해는 레벨에 따라 최대 60%.</p>
+          <p>스킬 구성: <span class="nm"><img src="images/icons/jusul-taegeuk.png?v=8" alt="">태극승풍(딜)</span>, <span class="nm"><img src="images/icons/jusul-heogong.png?v=8" alt="">허공어풍(순간이동)</span>, <span class="nm"><img src="images/icons/jusul-bulgil.png?v=8" alt="">타오르는 불길(광역공격)</span>, <span class="nm"><img src="images/icons/jusul-singeom.png?v=8" alt="">신검어뢰(광역공격)</span>, <span class="nm"><img src="images/icons/jusul-bulbit.png?v=7" alt="">불빛유성</span>. 양 암경을 끝까지 겹쳐 터뜨립니다.</p>
+        </article>
+        <article class="school pick">
+          <h4>동현 <span class="tag">던전</span></h4>
+          <p><span class="nm"><img src="images/icons/jusul-cheonroe.png?v=7" alt="">천뢰경혼</span>. 230% → 320%, 공격력 6% → 15% 감소 5초, 음 암경. 음이 끝난 뒤 스킬 피해와 치료가 15% → 60% 감소합니다. 적이 스킬을 일정 수 쓰면 효과가 빠집니다.</p>
+          <p>던전에서는 태극승풍(딜) 대신 양의속박(흡착)을 넣어 적을 모읍니다.</p>
+        </article>
+      </div>
+
+      <h3>운영</h3>
+      <ol class="combo">
+        <li><span class="nm"><img src="images/icons/jusul-heogong.png?v=8" alt="">허공어풍(순간이동)</span>으로 거리를 연다.</li>
+        <li><span class="nm"><img src="images/icons/jusul-singeom.png?v=8" alt="">신검어뢰(광역공격)</span> 침묵 뒤에 다른 스킬로 양 암경을 쌓는다.</li>
+        <li>적멸이면 양 암경을 끝까지 터뜨린다.</li>
+        <li>근접이 붙기 전에 위치를 다시 잡는다.</li>
+      </ol>
+      <p><span class="nm"><img src="images/icons/jusul-taegeuk.png?v=8" alt="">태극승풍(딜)</span>은 시전이 있어 방향이 빗나가기 쉽습니다.</p>
+
+      <h3>장비</h3>
+      <p>무기 공격력·공격 보너스. 신격은 공격 신격, 크리티컬, 피해 버프. 검마·혼마와 같은 딜 우선순위입니다.</p>
+
+      <h3>장비 세련과 옵션 우선순위</h3>
+      <p>무기 부위(전 딜 공용): 공격력과 공격 보너스 옵션을 우선 세련해 기본 피해를 직접 키우세요. 고급 무기에 공격 보너스가 뜨면 딜 상한이 뚜렷하게 올라갑니다.</p>
+      <p>주술마(딜 포지션): 무기에 공격을 몰아주는 것 외에, 다른 부위와 신격은 공격 신격을 우선 선택해 크리티컬과 피해 버프를 추구하세요.</p>
+
+      <div class="extra">
+        <h3>스킬 화면</h3>
+        <div class="icons">
+          <figure><img class="dia" src="images/icons/jusul-eumyang.png?v=2" alt="음양 아이콘"><figcaption>음양<span class="mini">패시브</span></figcaption></figure>
+          <div class="iconpair">
+            <figure><img src="images/icons/jusul-taegeuk.png?v=8" alt="태극승풍(딜) 아이콘"><figcaption>태극승풍(딜)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/jusul-taegeuk-plus.png?v=2" alt="태극승풍+ 아이콘"><figcaption>태극승풍+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/jusul-yangui.png?v=8" alt="양의속박(흡착) 아이콘"><figcaption>양의속박(흡착)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/jusul-yangui-plus.png?v=2" alt="양의속박+ 아이콘"><figcaption>양의속박+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/jusul-singeom.png?v=8" alt="신검어뢰(광역공격) 아이콘"><figcaption>신검어뢰(광역공격)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/jusul-singeom-plus.png?v=2" alt="신검어뢰+ 아이콘"><figcaption>신검어뢰+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/jusul-heogong.png?v=8" alt="허공어풍(순간이동) 아이콘"><figcaption>허공어풍(순간이동)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/jusul-heogong-plus.png?v=2" alt="빙허어풍+ 아이콘"><figcaption>빙허어풍+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/jusul-bulgil.png?v=8" alt="타오르는 불길(광역공격) 아이콘"><figcaption>타오르는 불길(광역공격)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/jusul-bulgil-plus.png?v=2" alt="타오르는 불길+ 아이콘"><figcaption>타오르는 불길+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <figure><img src="images/icons/jusul-cheonroe.png?v=7" alt="천뢰경혼 아이콘"><figcaption>천뢰경혼<span class="mini">동현</span></figcaption></figure>
+          <figure><img src="images/icons/jusul-bulbit.png?v=7" alt="불빛유성 아이콘"><figcaption>불빛유성<span class="mini">적멸</span></figcaption></figure>
+          <figure><img src="images/icons/jusul-hwasaeng.png?v=7" alt="화생 아이콘"><figcaption>화생<span class="mini">동현 패시브</span></figcaption></figure>
+          <figure><img src="images/icons/jusul-seongpok.png?v=7" alt="성폭 아이콘"><figcaption>성폭<span class="mini">적멸 패시브</span></figcaption></figure>
+        </div>
+        <figure class="tree">
+          <img src="images/trees/jusul-screen.jpg?v=1" alt="주술마 레벨업 스킬 화면">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="class" id="yakho">
+    <figure class="plate">
+      <img src="images/class-yakho.jpg?v=18" alt="약호 대표 이미지. 마법·치료.">
+      <figcaption>약호. 마법·치료 대표 이미지입니다.</figcaption>
+    </figure>
+    <div class="body">
+      <h2>약호</h2>
+      <p class="pos">힐+단일 딜러 · 순수힐러는 제세 · 단일 딜러는 혹심 · 소모자원은 영력</p>
+      <div class="conclusion">
+        <strong>약호 클래스 방송에서 설명</strong>
+        힐과 단일 딜을 적재적소에 사용할 수 있는 직업입니다. 유파는 제세와 혹심이 있습니다. 제세는 보호막과 디버프해제를 통해 지원 또는 PVP시 자신을 끝없이 회복시키면서 적의 피해를 반사하면, 상대를 말려죽이는 장기전에 능하며, 혹심은 단일 딜과 제어라 PVP는 제세를 추천합니다. 콤보는 여우불 연혼, 여우불단혼(광역공격), 취무표요(광역공격), 소박한 꽃말(치료)로 영력을 모으고 호혹중생(제어)으로 마무리합니다. 장비셋팅 부담은 낮은 편입니다.
+      </div>
+
+      <h3>기본 스킬</h3>
+      <p class="note">피해 계수는 자신 공격력 기준. 화면에 나온 레벨의 스킬 효과입니다.</p>
+      <div class="skillset">
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img class="dia" src="images/icons/yakho-yeongun.png?v=1" alt="">영운</span>
+            <span class="coef">1레벨. 패시브 스킬.</span>
+          </div>
+          <p class="do">약호가 일반 공격 3타와 일부 스킬을 사용할 때 흩어진 영력을 모두 꽃등에 저장한다. 특정 스킬을 사용할 때 영력을 방출하여 스킬 효과를 강화한다. 영력 최대치는 100이다</p>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/yakho-danhon.png?v=8" alt="">여우불단혼(광역공격)</span>
+            <span class="coef">1레벨. 공격력 105%. 호흡 조절 6초.</span>
+          </div>
+          <p class="do">여우불을 발동하여 전방 부채꼴 범위의 적을 공격한다. 자신의 공격력 105%의 피해를 입히며, 스킬 명중 시 20포인트의 영력을 획득한다.</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/yakho-danhon-plus.png?v=1" alt="">여우불단혼+</span>
+              <span class="coef">0레벨. 명중률 6% → 10% 감소, 3초.</span>
+            </div>
+            <p class="do">패시브 스킬. 여우불 단혼 스킬 명중 시 적의 명중률 6% 감소, 3초간 지속. 최대 레벨: 여우불 단혼 스킬 명중 시 적의 명중률 10% 감소, 3초간 지속</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/yakho-chwimu.png?v=8" alt="">취무표요(광역공격)</span>
+            <span class="coef">1레벨. 공격력 210%. 호흡 조절 10초.</span>
+          </div>
+          <p class="do">지정 위치에 자신의 환영을 소환하여 선택 범위 내 적들에게 지속 피해를 주며, 총 자신 공격력의 210% 피해를 입힌다. 스킬 명중 시 25 영력을 획득한다</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/yakho-chwimu-plus.png?v=1" alt="">취무표요+</span>
+              <span class="coef">0레벨. 감속 5% → 25%, 2초.</span>
+            </div>
+            <p class="do">패시브 스킬. 취무표요 스킬이 적중한 적에게 5% 감속 효과 부여, 2초간 지속. 최대 레벨: 취무표요 스킬이 적중한 적에게 25% 감속 효과 부여, 2초간 지속</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/yakho-kkotmal.png?v=8" alt="">소박한 꽃말(치료)</span>
+            <span class="coef">1레벨. 공격 220%. 다음 레벨 230%. 호흡 조절 11초.</span>
+          </div>
+          <p class="do">약호가 춤을 추면, 주변 아군의 생명을 자신의 공격 220%만큼 회복합니다. 선택한 대상의 치료량은 추가로 50% 증가합니다. 스킬을 사용하면 25 영력을 획득합니다. 다음 레벨: 약호가 춤을 추면, 주변 아군의 생명을 자신의 공격 230%만큼 회복합니다.</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/yakho-kkotmal-plus.png?v=1" alt="">소박한 꽃말+</span>
+              <span class="coef">0레벨. 치료량 4% → 20%.</span>
+            </div>
+            <p class="do">패시브 스킬. 소박한 꽃말 스킬 치료량 4% 증가. 최대 레벨: 소박한 꽃말 스킬 치료량 20% 증가</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/yakho-hohok.png?v=8" alt="">호혹중생(제어)</span>
+            <span class="coef">1레벨. 공격력 200%. 호흡 조절 14초.</span>
+          </div>
+          <p class="do">꽃등 내 모든 영력을 방출하여, 영혼 여우를 소환해 지정 지역 내 적에게 자신의 공격력 200%의 피해와 1초간 20% 감속 부여. 영력 소모가 많을수록 감속 효과 강화. 최대 영력 시전 시 감속 효과가 속박 효과로 변경</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/yakho-hohok-plus.png?v=1" alt="">호혹중생+</span>
+              <span class="coef">0레벨. 기본 감속 시간 1.4초 → 3초.</span>
+            </div>
+            <p class="do">패시브 스킬. 호혹중생 스킬의 기본 감속 시간이 1.4초로 증가. 최대 레벨: 호혹중생 스킬의 기본 감속 시간이 3초로 증가</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/yakho-kkotnyeong.png?v=8" alt="">꽃령의 가호(치료)</span>
+            <span class="coef">0레벨. 생명 회복 320% → 496%. 호흡 조절 16초.</span>
+          </div>
+          <p class="do">꽃등 내 모든 영력을 방출하여, 지정 위치에 꽃령 토템을 소환해 고정 범위 내 아군 대상을 지속 치료. 총 자신의 공격력 320% 생명 회복. 영력 소모가 많을수록 치료 효과 강화, 최대 50% 증가. 최대 영력으로 시전 시, 토템 치료를 받은 아군의 자신 공격력 5% 증가. 최대 레벨: 총 자신의 공격력 496% 생명 회복. 영력 소모가 많을수록 치료 효과 강화, 최대 50% 증가. 최대 영력으로 시전 시, 토템 치료를 받은 아군의 자신 공격력 5% 증가</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/yakho-kkotnyeong-plus.png?v=1" alt="">꽃령의 가호+</span>
+              <span class="coef">0레벨. 피해 향상 5% → 7%. 최대 레벨 5% → 15%.</span>
+            </div>
+            <p class="do">패시브 스킬. 꽃령의 가호 스킬이 최대 영력으로 발동될 때, 치료를 받은 아군의 피해 향상 효과가 자신의 공격력 5% 향상에서 7% 향상으로 상승한다. 최대 레벨: 꽃령의 가호 스킬이 최대 영력으로 발동될 때, 치료를 받은 아군의 피해 향상 효과가 자신의 공격력 5% 향상에서 15% 향상으로 상승한다</p>
+          </div>
+        </article>
+      </div>
+
+      <h3>유파</h3>
+      <div class="schools">
+        <article class="school">
+          <h4>혹심 <span class="tag">단일 딜</span></h4>
+          <p><span class="nm"><img src="images/icons/yakho-yeonhon.png?v=7" alt="">여우불 연혼</span>. 4초 동안 80%, 최대 116%. 10% 감속. 끝날 때 혼란과 주변 160%, 최대 232%. 혼란 중 다음 공격이 높은 확률로 빗나갑니다. 전투 중 3초마다 피해 증가 중첩, 맞으면 중첩을 잃습니다. 최대 5%.</p>
+          <p>연속기: <span class="nm"><img src="images/icons/yakho-yeonhon.png?v=7" alt="">여우불 연혼</span> → <span class="nm"><img src="images/icons/yakho-danhon.png?v=8" alt="">여우불단혼(광역공격)</span> → <span class="nm"><img src="images/icons/yakho-chwimu.png?v=8" alt="">취무표요(광역공격)</span> → <span class="nm"><img src="images/icons/yakho-kkotmal.png?v=8" alt="">소박한 꽃말(치료)</span> → <span class="nm"><img src="images/icons/yakho-hohok.png?v=8" alt="">호혹중생(제어)</span>.</p>
+        </article>
+        <article class="school pick">
+          <h4>제세 <span class="tag">PvP에서 자주 선택</span></h4>
+          <p><span class="nm"><img src="images/icons/yakho-eungsin.png?v=7" alt="">응신정의</span>. 10미터 안 동료의 디버프 2종 해제. 보호막은 공격력 300% + 최대 생명 4%에서, 최대 500% + 8%, 5초. 생명 60% 아래면 여우 형태로 최대 생명의 10%를 회복하고 이동 속도가 오르며 제어 면역. 쿨 45초. 이동 속도는 25%에서 최대 70%, 지속 회복은 7.5%에서 최대 30%.</p>
+          <p>대전은 장기전으로 끌고 가며, 피해 반사 영혼을 같이 씁니다. 보호막은 큰 스킬 타이밍에 맞추고, 치료만 퍼붓지는 않습니다.</p>
+        </article>
+      </div>
+
+      <h3>장비</h3>
+      <p>제세는 버프 효과와 지속 시간. 혹심은 쿨타임 감소와 단일 딜. 생명·방어가 공격보다 앞입니다.</p>
+
+      <h3>장비 세련과 옵션 우선순위</h3>
+      <p>약호(보조/치료): 제세 유파 순수 치료라면 영혼과 옵션에서 버프 효과 상승과 지속 시간 연장을 중점 세련하고, 혹심 유파 1대1 견제라면 쿨타임 감소와 단일 딜에 집중하세요.</p>
+
+      <div class="extra">
+        <h3>스킬 화면</h3>
+        <div class="icons">
+          <figure><img class="dia" src="images/icons/yakho-yeongun.png?v=1" alt="영운 아이콘"><figcaption>영운<span class="mini">패시브</span></figcaption></figure>
+          <div class="iconpair">
+            <figure><img src="images/icons/yakho-danhon.png?v=8" alt="여우불단혼(광역공격) 아이콘"><figcaption>여우불단혼(광역공격)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/yakho-danhon-plus.png?v=1" alt="여우불단혼+ 아이콘"><figcaption>여우불단혼+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/yakho-chwimu.png?v=8" alt="취무표요(광역공격) 아이콘"><figcaption>취무표요(광역공격)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/yakho-chwimu-plus.png?v=1" alt="취무표요+ 아이콘"><figcaption>취무표요+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/yakho-kkotmal.png?v=8" alt="소박한 꽃말(치료) 아이콘"><figcaption>소박한 꽃말(치료)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/yakho-kkotmal-plus.png?v=1" alt="소박한 꽃말+ 아이콘"><figcaption>소박한 꽃말+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/yakho-hohok.png?v=8" alt="호혹중생(제어) 아이콘"><figcaption>호혹중생(제어)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/yakho-hohok-plus.png?v=1" alt="호혹중생+ 아이콘"><figcaption>호혹중생+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/yakho-kkotnyeong.png?v=8" alt="꽃령의 가호(치료) 아이콘"><figcaption>꽃령의 가호(치료)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/yakho-kkotnyeong-plus.png?v=1" alt="꽃령의 가호+ 아이콘"><figcaption>꽃령의 가호+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <figure><img src="images/icons/yakho-yeonhon.png?v=7" alt="여우불 연혼 아이콘"><figcaption>여우불 연혼<span class="mini">혹심</span></figcaption></figure>
+          <figure><img src="images/icons/yakho-eungsin.png?v=7" alt="응신정의 아이콘"><figcaption>응신정의<span class="mini">제세</span></figcaption></figure>
+          <figure><img src="images/icons/yakho-jeonmyeon.png?v=7" alt="전면 아이콘"><figcaption>전면<span class="mini">혹심 패시브</span></figcaption></figure>
+          <figure><img src="images/icons/yakho-yeongseo.png?v=7" alt="일심 아이콘"><figcaption>일심<span class="mini">제세 패시브</span></figcaption></figure>
+        </div>
+        <figure class="tree">
+          <img src="images/trees/yakho-screen.jpg?v=1" alt="약호 레벨업 스킬 화면">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="class" id="gwang">
+    <figure class="plate">
+      <img src="images/class-gwang.jpg?v=18" alt="광승 대표 이미지. 불법·방어.">
+      <figcaption>광승. 불법·방어 대표 이미지입니다.</figcaption>
+    </figure>
+    <div class="body">
+      <h2>광승</h2>
+      <p class="pos">근거리 탱커 · 딜탱 명왕 · 순수 탱 보제</p>
+      <div class="conclusion">
+        <strong>광승 클래스 방송에서 설명</strong>
+        광승은 근거리 탱커입니다. 유파는 명왕과 보제가 있습니다. 명왕은 자기 체력을 딜로 바꾸는 딜탱이고, 보제는 팀 방어 및 순수 탱역할이라 딜을 같이 보려면 명왕을 추천합니다. 광승복마(광역공격)는 점프하는 동안 무적입니다. 금종호체(피해감소) 어그로는 몬스터 대상이고, 플레이어에게는 적용되지 않습니다. 콤보는 용조금마(잡기)로 끌어오고, 사자후로 기절시킨 뒤 광승복마(광역공격), 단공소악(광역공격)으로 마무리합니다. 대전 시작은 광승복마(광역공격)로 후방에 들어간 다음 사자후입니다. 무과금으로도 성능면에서 충분한 파티 탱커 역할로 플레이 할수 있습니다. 소과금 이상일 경우 명왕으로 딜을 같이 보면서 딜탱으로 플레이 할수있습니다.
+      </div>
+
+      <h3>기본 스킬</h3>
+      <p class="note">피해 계수는 자신 공격력 기준. 화면에 나온 레벨의 스킬 효과입니다.</p>
+      <div class="skillset">
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img class="dia" src="images/icons/gwang-bulno.png?v=1" alt="">불노</span>
+            <span class="coef">1레벨. 패시브 스킬.</span>
+          </div>
+          <p class="do">받은 피해가 최대 HP의 30%에 도달하면 주변 적에게 자신의 공격력 150%의 피해 부여</p>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/gwang-wita.png?v=8" alt="">위타장법(광역공격)</span>
+            <span class="coef">1레벨. 공격 132%. 호흡 조절 6초.</span>
+          </div>
+          <p class="do">몸을 낮춰 내리찍어 전방 범위의 적에게 공격 132%의 피해 부여</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/gwang-wita-plus.png?v=1" alt="">위타장법+</span>
+              <span class="coef">0레벨. 회복 2% → 6%.</span>
+            </div>
+            <p class="do">패시브 스킬. 위타 장법 스킬 명중 시 자신이 잃은 생명의 2% 회복. 최대 레벨: 위타 장법 스킬 명중 시 자신이 잃은 생명의 6% 회복</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/gwang-yongjo.png?v=8" alt="">용조금마(잡기)</span>
+            <span class="coef">1레벨. 공격력 198%. 호흡 조절 12초.</span>
+          </div>
+          <p class="do">용조수를 발동하여 6m 내의 적에게 자신의 공격력 198%의 피해를 주고, 대상 및 주변 적을 강제로 끌어당겨 자신 근처에 1.5초간 속박시킨다</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/gwang-yongjo-plus.png?v=1" alt="">용조금마</span>
+              <span class="coef">0레벨. 사거리 1m → 5m.</span>
+            </div>
+            <p class="do">패시브 스킬. 용조금마 스킬 사거리 1m 증가. 최대 레벨: 용조금마 스킬 사거리 5m 증가</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/gwang-bokma.png?v=8" alt="">광승복마(광역공격)</span>
+            <span class="coef">1레벨. 공격력 242%. 호흡 조절 18초.</span>
+          </div>
+          <p class="do">높이 도약하여 지정된 위치로 이동하며, 주변 적에게 자신의 공격력 242%의 피해를 준다. 도약 중에는 무적 상태가 된다.</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/gwang-bokma-plus.png?v=1" alt="">광승복마+</span>
+              <span class="coef">0레벨. 기절 0.3초 → 1.5초.</span>
+            </div>
+            <p class="do">패시브 스킬. 광승복마 스킬 명중 시 적을 0.3초 동안 기절시킴. 최대 레벨: 광승복마 스킬 명중 시 적을 1.5초 동안 기절시킴</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/gwang-geumjong.png?v=8" alt="">금종호체(피해감소)</span>
+            <span class="coef">0레벨. 공격력 231%. 호흡 조절 16초.</span>
+          </div>
+          <p class="do">선의가 커지며, 금종이 몸을 보호. 주변 적에게 자신의 공격력 231%의 피해를 부여하고, 5초간 자신이 몬스터에 대한 피해 감면 6% 향상. 스킬 시전 후 10초간 몬스터 공격 시 발생하는 어그로 증가가 1000%까지 향상</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/gwang-geumjong-plus.png?v=1" alt="">금종보호+</span>
+              <span class="coef">0레벨. 적중당 피해 감면 1%, 최대 5%. 최대 레벨은 피해 면역 5%, 최대 25%.</span>
+            </div>
+            <p class="do">패시브 스킬. 금종호체가 적 1명에게 명중할 때마다 자신의 피해 감면 1% 추가 증가. 최대 5%. 최대 레벨: 금종호체가 적 1명에게 명중할 때마다 자신의 피해 면역 5% 추가 향상. 최대 25%</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/gwang-dangong.png?v=8" alt="">단공소악(광역공격)</span>
+            <span class="coef">1레벨. 공격력 230%. 호흡 조절 11초.</span>
+          </div>
+          <p class="do">선장을 연속으로 휘둘러 자신 주변의 적들을 지속적으로 공격하며, 총 자신의 공격력 230%의 피해를 입힌다. 스킬 사용 시 자신은 슈퍼아머 상태가 되어 제어 효과를 면역한다.</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/gwang-dangong-plus.png?v=1" alt="">단공소악+</span>
+              <span class="coef">0레벨. 피해 4% → 20%.</span>
+            </div>
+            <p class="do">패시브 스킬. 단공소악 스킬 시전 시 가하는 피해 4% 향상. 최대 레벨: 단공소악 스킬 시전 시 가하는 피해 20% 향상</p>
+          </div>
+        </article>
+      </div>
+      <p class="note">기본 연속 예: 광승복마(광역공격)로 제어한 뒤 금종호체(피해감소), 단공소악(광역공격), 위타장법(광역공격).</p>
+
+      <h3>유파</h3>
+      <div class="schools">
+        <article class="school pick">
+          <h4>명왕 <span class="tag">딜탱</span></h4>
+          <p><span class="nm"><img src="images/icons/gwang-saja.png?v=7" alt="">사자후</span>. 현재 생명의 12%를 쓰고 제어를 푼 뒤, 주변 1초 기절, 252%. 생명이 50%보다 높으면 최대 생명의 2%를 더 쓰고 그 소모량의 112%를 피해로 더합니다. 50%보다 낮으면 3초 동안 잃은 생명의 4.5%를 회복합니다.</p>
+          <p>연속 예: <span class="nm"><img src="images/icons/gwang-yongjo.png?v=8" alt="">용조금마(잡기)</span> → <span class="nm"><img src="images/icons/gwang-saja.png?v=7" alt="">사자후</span> → <span class="nm"><img src="images/icons/gwang-bokma.png?v=8" alt="">광승복마(광역공격)</span> → <span class="nm"><img src="images/icons/gwang-dangong.png?v=8" alt="">단공소악(광역공격)</span>, 이어서 일반 공격. PvP 시작은 광승복마(광역공격)로 후방 진입 후 사자후. 암살자에게는 용조금마(잡기)를 아낍니다. 장비는 공격과 방어를 같이 갑니다.</p>
+        </article>
+        <article class="school pick">
+          <h4>보제 <span class="tag">순수 탱</span></h4>
+          <p><span class="nm"><img src="images/icons/gwang-budong.png?v=7" alt="">부동명왕</span>. 진법 안 동료에게 방어 30%와 PvE 피해 감면. 윤회는 치명 피해를 바로 정산하지 않고 6초 무적으로 넘깁니다. 그 사이 치료가 피해보다 크면 살고, 회복 상한은 최대 생명의 30%입니다. 피해가 더 크면 죽습니다.</p>
+          <p>화요일 천하회전에서 독 안 생존이 6초, 신수 천황이 있으면 9초까지 늘어난다는 안내가 있습니다. 대회 규칙 확인 전이라 방송에서는 6초 무적만 말합니다. 던전 초반은 부동명왕과 금종호체(피해감소). 장비는 방어와 생명.</p>
+        </article>
+      </div>
+
+      <h3>거리 싸움</h3>
+      <p>광승복마(광역공격)로 붙고 용조금마(잡기)를 이은 뒤, 이동을 보고 단공소악(광역공격). 이동기가 두 번 있습니다. 붙은 다음 사자후로 제어합니다.</p>
+
+      <h3>장비 세련과 옵션 우선순위</h3>
+      <p>광승(근거리 탱커): 신격은 수호 신격을 우선으로 하고, 명왕 유파로 슈퍼아머 딜을 겸할 때는 공격 옵션을 일부 남겨두세요. 보제 유파 순수 탱커라면 방어와 생명 보너스에 집중하세요.</p>
+
+      <div class="extra">
+        <h3>스킬 화면</h3>
+        <div class="icons">
+          <figure><img class="dia" src="images/icons/gwang-bulno.png?v=1" alt="불노 아이콘"><figcaption>불노<span class="mini">패시브</span></figcaption></figure>
+          <div class="iconpair">
+            <figure><img src="images/icons/gwang-wita.png?v=8" alt="위타장법(광역공격) 아이콘"><figcaption>위타장법(광역공격)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/gwang-wita-plus.png?v=1" alt="위타장법+ 아이콘"><figcaption>위타장법+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/gwang-yongjo.png?v=8" alt="용조금마(잡기) 아이콘"><figcaption>용조금마(잡기)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/gwang-yongjo-plus.png?v=1" alt="용조금마 패시브 아이콘"><figcaption>용조금마<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/gwang-bokma.png?v=8" alt="광승복마(광역공격) 아이콘"><figcaption>광승복마(광역공격)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/gwang-bokma-plus.png?v=1" alt="광승복마+ 아이콘"><figcaption>광승복마+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/gwang-geumjong.png?v=8" alt="금종호체(피해감소) 아이콘"><figcaption>금종호체(피해감소)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/gwang-geumjong-plus.png?v=1" alt="금종보호+ 아이콘"><figcaption>금종보호+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/gwang-dangong.png?v=8" alt="단공소악(광역공격) 아이콘"><figcaption>단공소악(광역공격)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/gwang-dangong-plus.png?v=1" alt="단공소악+ 아이콘"><figcaption>단공소악+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <figure><img src="images/icons/gwang-saja.png?v=7" alt="사자후 아이콘"><figcaption>사자후<span class="mini">명왕</span></figcaption></figure>
+          <figure><img src="images/icons/gwang-budong.png?v=7" alt="부동명왕 아이콘"><figcaption>부동명왕<span class="mini">보제</span></figcaption></figure>
+          <figure><img src="images/icons/gwang-banya.png?v=7" alt="반야 아이콘"><figcaption>반야<span class="mini">명왕 패시브</span></figcaption></figure>
+          <figure><img src="images/icons/gwang-yunhoe.png?v=7" alt="윤회 아이콘"><figcaption>윤회<span class="mini">보제 패시브</span></figcaption></figure>
+        </div>
+        <figure class="tree">
+          <img src="images/trees/gwang-screen.jpg?v=1" alt="광승 레벨업 스킬 화면">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="class" id="honma">
+    <figure class="plate">
+      <img src="images/class-honma.jpg?v=18" alt="혼마 대표 이미지. 물리·원거리.">
+      <figcaption>혼마. 물리·원거리 대표 이미지입니다.</figcaption>
+    </figure>
+    <div class="body">
+      <h2>혼마</h2>
+      <p class="pos">원거리 물리 자객 · 던전 명살 · 1대1 쇄혼</p>
+      <div class="conclusion">
+        <strong>혼마 클래스 방송에서 설명</strong>
+        멀리서 물리 피해를 넣는 자객입니다. 유파는 명살과 쇄혼이 있습니다. 명살은 던전 극딜러 역할이고, 쇄혼은 거리조절과 끌어당기기가 핵심이며 1대1 과 소규모 아레나에서 좋습니다. 적중 또는 피격시 귀신의 힘이 차고, 가득 차면 귀신강림으로 유명빙의에 들어갑니다. 콤보는 유명산무(광역공격)로 감속을 걸고, 청명인도(딜)로 2단을 넣은 뒤 황천역랑(광역공격)으로 넉백과 속박, 백귀열참(높은피해)과 귀신의 발톱으로 마무리합니다. 귀신강림 직전에 유파기를 한 번 쓰면 진입과 함께 한 번 더 나갑니다. 무과금으로 플레이해 볼 수 있지만 회복이 적어, 진입을 아끼지 않으면 기대만큼 버티기 어려운 클래스입니다.
+      </div>
+
+      <h3>기본 스킬</h3>
+      <p class="note">피해 계수는 자신 공격력 기준. 화면에 나온 레벨의 스킬 효과입니다.</p>
+      <div class="skillset">
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img class="dia" src="images/icons/honma-yumyeong.png?v=8" alt="">유명</span>
+            <span class="coef">1레벨. 패시브 스킬.</span>
+          </div>
+          <p class="do">혼마 기본 스킬이 명중하거나 피해를 받으면 귀신의 힘을 획득합니다. 귀신의 힘이 가득 차면 [귀신강림] 스킬이 발동하며, 버튼을 눌러 사용할 수 있습니다. [귀신강림]: 범위 내 적에게 자신의 공격력 200%의 피해를 주고, 자신은 [유명빙의] 상태에 진입하며 10초 동안 지속됩니다. [유명빙의]: 지속 시간 동안 스킬 피해가 15% 증가하며, 전생 후 유파 액티브 스킬 귀신의 발톱과 나살파옥이 강화 효과를 획득합니다.</p>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/honma-cheong.png?v=8" alt="">청명인도(딜)</span>
+            <span class="coef">1레벨. 본인 공격 115%. 다음 레벨 117%. 호흡 조절 6초.</span>
+          </div>
+          <p class="do">혼령 우산을 던져 경로상의 적에게 본인 공격 115%의 피해 부여. 다음 레벨: 혼령 우산을 던져 경로상의 적에게 본인 공격 117%의 피해 부여</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/honma-cheong-plus.png?v=1" alt="">청명인도+</span>
+              <span class="coef">0레벨. 피해 3% 향상.</span>
+            </div>
+            <p class="do">패시브 스킬. 청명 인도 스킬의 피해가 3% 향상한다. 견혼산은 최대 사거리까지 날아간 뒤 되돌아오며, 이동 경로상의 적에게 피해를 입힌다.</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/honma-sanmu.png?v=8" alt="">유명산무(광역공격)</span>
+            <span class="coef">1레벨. 본인 공격 192%. 다음 레벨 200%. 호흡 조절 8초.</span>
+          </div>
+          <p class="do">지정한 목표 지역에 혼령 우산을 소환하여 적에게 본인 공격 192%의 피해 부여. 다음 레벨: 지정한 목표 지역에 혼령 우산을 소환하여 적에게 본인 공격 200%의 피해 부여</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/honma-sanmu-plus.png?v=1" alt="">유명산무+</span>
+              <span class="coef">0레벨. 감속 5% → 25%, 2초.</span>
+            </div>
+            <p class="do">패시브 스킬. 유명산무 스킬이 적중한 적에게 5% 감속 효과 부여, 2초간 지속. 최대 레벨: 유명산무 스킬 적중 후 적에게 25% 감속 효과 부여, 2초 지속</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/honma-baekgwi.png?v=8" alt="">백귀열참(높은피해)</span>
+            <span class="coef">1레벨. 자신의 공격 235%. 다음 레벨 245%. 호흡 조절 16초.</span>
+          </div>
+          <p class="do">우산을 다루어 지정 지역에 여러 귀신을 소환하고 베기 공격을 펼쳐 총 자신의 공격 235%의 피해 부여. 다음 레벨: 우산을 다루어 지정 지역에 여러 귀신을 소환하고 베기 공격을 펼쳐 총 자신의 공격 245%의 피해 부여</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/honma-baekgwi-plus.png?v=1" alt="">백귀열참+</span>
+              <span class="coef">0레벨. 피해 4% → 20%.</span>
+            </div>
+            <p class="do">패시브 스킬. 백귀열참 스킬이 주는 피해가 4% 증가합니다. 최대 레벨: 백귀열참 스킬이 주는 피해가 20% 증가합니다.</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/honma-hwangcheon.png?v=8" alt="">황천역랑(광역공격)</span>
+            <span class="coef">1레벨. 본인 공격 121%. 다음 레벨 124%. 호흡 조절 10초.</span>
+          </div>
+          <p class="do">혼령 우산을 힘껏 앞으로 펼쳐 혼마의 힘을 방출하여 범위 내 적에게 본인 공격 121%의 피해 부여. 다음 레벨: 혼령 우산을 힘껏 앞으로 펼쳐 혼마의 힘을 방출하여 범위 내 적에게 본인 공격 124%의 피해 부여</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/honma-hwangcheon-plus.png?v=1" alt="">황천역랑+</span>
+              <span class="coef">0레벨. 범위 50% 증가, 크리티컬 저항 10% 감소, 5초.</span>
+            </div>
+            <p class="do">패시브 스킬. 황천역랑 스킬의 공격 범위가 50% 증가하며, 명중 시 적의 크리티컬 저항률이 10% 감소하고 5초간 지속된다.</p>
+          </div>
+        </article>
+        <article class="skillcard">
+          <div class="skillhead">
+            <span class="nm"><img src="images/icons/honma-hwanyeong.png?v=8" alt="">환영섬격(다단)</span>
+            <span class="coef">0레벨. 공격력 145%, 참격 36%. 호흡 조절 12초.</span>
+          </div>
+          <p class="do">귀신을 소환해 빠르게 날아가 적에게 자신의 공격력 145%의 피해를 부여하고, 종점 위치에 일정 시간 체류. 귀신이 존재하는 동안 해당 스킬을 다시 사용하면 귀신이 위치로 순간이동하며, 동시에 귀신이 자신이 온 방향으로 참격을 발동하여, 경로상의 적에게 자신의 공격력 36%의 피해를 주고 소멸</p>
+          <div class="passbox">
+            <div class="skillhead">
+              <span class="nm"><img class="dia" src="images/icons/honma-hwanyeong-plus.png?v=1" alt="">환영섬격+</span>
+              <span class="coef">0레벨. 참격 30% → 50%.</span>
+            </div>
+            <p class="do">패시브 스킬. 환영 섬격은 임의 공격이 명중하면, 스킬 종료 시 귀신이 다시 메인 대상 위치에 나타나 참격을 가하며, 총 자신의 공격력 30%의 피해를 준 뒤 사라진다. 최대 레벨: 환영 섬격은 임의 공격이 명중하면, 스킬 종료 시 귀신이 다시 메인 대상 위치에 나타나 참격을 가하며, 총 자신의 공격력 50%의 피해를 준 뒤 사라진다.</p>
+          </div>
+        </article>
+      </div>
+
+      <h3>유파</h3>
+      <div class="schools">
+        <article class="school pick">
+          <h4>명살 <span class="tag">던전 딜</span></h4>
+          <p>귀신의 발톱. 유명빙의에 들어가면 쿨이 초기화되어 연속 5회까지 쓸 수 있습니다. 황천역랑(광역공격)에 최대 10미터 넉백과 속박이 추가됩니다. 귀신강림 시 제어 해제와 4초 슈퍼아머, 1초 안에 발톱을 다시 쓸 수 있습니다. 특성 혼란은 최대 20% 확률, 최대 레벨에서 피해 30% 증가입니다.</p>
+          <p>장착은 귀신의 발톱과 황천역랑(광역공격). 던전 몬스터는 잘 안 움직여서 환영섬격(다단)은 빼도 됩니다. 우선 육성은 유명산무(광역공격), 청명인도(딜), 귀신의 발톱. 크리티컬 세팅이면 황천역랑(광역공격).</p>
+          <p>연속기: 유명산무(광역공격) → 청명인도(딜) → 황천역랑(광역공격) → 백귀열참(높은피해)과 귀신의 발톱. 이동기가 부족하니 황천역랑(광역공격)으로 몬스터를 모읍니다.</p>
+        </article>
+        <article class="school pick">
+          <h4>쇄혼 <span class="tag">1대1, 소수 교전</span></h4>
+          <p><span class="nm"><img src="images/icons/honma-nasal.png?v=7" alt="">나살파옥</span>. 돌진. 유명빙의 진입 시 쿨 초기화, 지속 중 쿨 4초. 귀영중중 3초 동안 추가 공격과 속박. 일반 공격에도 속박이 붙을 수 있습니다. 환영섬격(다단) 피해 상승과 속박, 생명·이속 상승, 귀신의 힘 획득 최대 20%. 환영섬격(다단)이나 나살파옥 후 3초 동안 피격 피해를 확률로 무효. 3%에서 최대 30%. 버프, 디버프, 제어는 무효가 안 됩니다.</p>
+          <p>이동기 둘은 필수입니다. 황천역랑(광역공격)은 빼도 되고, 청명인도(딜) 대신 넣어 크리티컬 저항을 깎을 수도 있습니다. 운영은 붙어서 넣고 환영섬격(다단) 2단으로 빠지는 반복입니다. 유명빙의 중에도 게이지를 다시 모을 수 있습니다.</p>
+          <p>반격 지점은 환영섬격(다단)의 착지점입니다. 2단으로 이동하는 순간 제어를 넣습니다.</p>
+        </article>
+      </div>
+
+      <h3>장비</h3>
+      <p>무기 공격력·공격 보너스, 공격 신격, 크리티컬, 피해 버프. 검마·주술마와 같은 딜 우선순위입니다. 회복 수단이 적으니 진입 횟수를 아낍니다.</p>
+
+      <h3>장비 세련과 옵션 우선순위</h3>
+      <p>무기 부위(전 딜 공용): 공격력과 공격 보너스 옵션을 우선 세련해 기본 피해를 직접 키우세요. 고급 무기에 공격 보너스가 뜨면 딜 상한이 뚜렷하게 올라갑니다.</p>
+      <p>혼마(딜 포지션): 무기에 공격을 몰아주는 것 외에, 다른 부위와 신격은 공격 신격을 우선 선택해 크리티컬과 피해 버프를 추구하세요.</p>
+
+      <div class="extra">
+        <h3>스킬 화면</h3>
+        <div class="icons">
+          <figure><img class="dia" src="images/icons/honma-yumyeong.png?v=8" alt="유명 아이콘"><figcaption>유명<span class="mini">패시브</span></figcaption></figure>
+          <div class="iconpair">
+            <figure><img src="images/icons/honma-cheong.png?v=8" alt="청명인도(딜) 아이콘"><figcaption>청명인도(딜)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/honma-cheong-plus.png?v=1" alt="청명인도+ 아이콘"><figcaption>청명인도+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/honma-sanmu.png?v=8" alt="유명산무(광역공격) 아이콘"><figcaption>유명산무(광역공격)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/honma-sanmu-plus.png?v=1" alt="유명산무+ 아이콘"><figcaption>유명산무+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/honma-baekgwi.png?v=8" alt="백귀열참(높은피해) 아이콘"><figcaption>백귀열참(높은피해)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/honma-baekgwi-plus.png?v=1" alt="백귀열참+ 아이콘"><figcaption>백귀열참+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/honma-hwangcheon.png?v=8" alt="황천역랑(광역공격) 아이콘"><figcaption>황천역랑(광역공격)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/honma-hwangcheon-plus.png?v=1" alt="황천역랑+ 아이콘"><figcaption>황천역랑+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <div class="iconpair">
+            <figure><img src="images/icons/honma-hwanyeong.png?v=8" alt="환영섬격(다단) 아이콘"><figcaption>환영섬격(다단)</figcaption></figure>
+            <figure><img class="dia" src="images/icons/honma-hwanyeong-plus.png?v=1" alt="환영섬격+ 아이콘"><figcaption>환영섬격+<span class="mini">패시브</span></figcaption></figure>
+          </div>
+          <figure><img src="images/icons/honma-nasal.png?v=7" alt="나살파옥 아이콘"><figcaption>나살파옥<span class="mini">쇄혼</span></figcaption></figure>
+          <figure><img src="images/icons/honma-jinhon.png?v=7" alt="혼마 진혼 아이콘"><figcaption>혼마 진혼<span class="mini">명살 패시브</span></figcaption></figure>
+        </div>
+        <figure class="tree">
+          <img src="images/trees/honma-screen.jpg?v=1" alt="혼마 레벨업 스킬 화면">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <header class="top" style="margin-top:18px">
+    <div class="eyebrow">오프닝 · 마무리</div>
+    <h2 style="border:0;padding:0;margin:8px 0">초반에 같이 볼 것</h2>
+    <p>1레벨부터 37레벨은 메인과 일일, 자동 전투로 올리고 강해지기 메뉴의 기본 성장을 순서대로 엽니다. 초반 고급 장비는 월드 보스와 만황 요곡. 재료가 쌓이면 세트 제작. 낮은 단계 장비는 가방의 장비 탭에서 분해합니다. 파티 보상이 솔로보다 큰 점, 시즌제와 천하제일, 경공, 경매장, AI 용병은 오프닝과 마무리에서 다룹니다.</p>
+  </header>
+
+  <header class="top" id="spend" style="margin-top:18px">
+    <div class="eyebrow">방송 기획안</div>
+    <h2 style="border:0;padding:0;margin:8px 0">무과금&amp;소과금 공략</h2>
+    <h3 style="border:0;padding-top:0;margin-top:16px">1. 무과금</h3>
+    <ul>
+      <li>쿠폰 코드 교환을 통한 보상 획득</li>
+      <li>누적 로그인 보상</li>
+      <li>누적 접속 시간 보상</li>
+      <li>메인 퀘스트 진행을 통한 대량의 경험치 획득</li>
+    </ul>
+    <h3 style="border:0;padding-top:0">2. 소과금</h3>
+    <ul>
+      <li>첫 충전 보상 우선 구매</li>
+      <li>소액 패키지</li>
+      <li>일반/고급 월정액</li>
+      <li>일일 특가 상품</li>
+      <li>팝업 패키지</li>
+    </ul>
+    <p>위 상품들은 모두 초반 전투력을 빠르게 올릴 수 있다.</p>
+  </header>
+</div>
+</body>
+</html>
