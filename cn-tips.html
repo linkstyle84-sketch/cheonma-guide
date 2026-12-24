@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>천마: 복수자들 — 중화권 공략 정리 (개천 開天 기반)</title>
+<style>
+  :root {
+    --ink: #1c1916;
+    --paper: #f6f1e8;
+    --card: #fffdf8;
+    --line: #e4d9c8;
+    --red: #8e2a24;
+    --gold: #8a6a32;
+    --muted: #6d645b;
+    --ok: #2d5a45;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: #241e1a;
+    color: var(--ink);
+    font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+    line-height: 1.65;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 80px; }
+  header.top {
+    background: var(--paper);
+    border: 1px solid #d9cbb8;
+    padding: 28px 28px 22px;
+  }
+  .eyebrow {
+    color: var(--red);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    font-weight: 700;
+  }
+  h1 { font-size: 30px; line-height: 1.3; margin: 8px 0 10px; font-weight: 800; }
+  .lead { margin: 0; color: #3d3833; }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    background: #1c1916;
+    padding: 10px 0;
+    margin: 0 -2px;
+  }
+  nav a {
+    color: #f6f1e8;
+    text-decoration: none;
+    border: 1px solid #5c5148;
+    padding: 6px 12px;
+    font-size: 14px;
+  }
+  nav a:hover { background: var(--red); border-color: var(--red); }
+  .warnbox {
+    background: #f8efec;
+    border: 1px solid #d9b4ad;
+    border-left: 4px solid var(--red);
+    padding: 14px 16px;
+    margin-top: 16px;
+    font-size: 14px;
+  }
+  .warnbox strong { display: block; margin-bottom: 4px; color: var(--red); }
+  .warnbox p { margin: 0 0 6px; }
+  .warnbox p:last-child { margin: 0; }
+  section.class {
+    background: var(--card);
+    margin-top: 18px;
+    border: 1px solid #d9cbb8;
+    scroll-margin-top: 56px;
+  }
+  .body { padding: 8px 26px 26px; }
+  h2 { font-size: 26px; margin: 20px 0 4px; }
+  h2 .cn { font-size: 15px; color: var(--muted); font-weight: 400; margin-left: 8px; }
+  h3 { font-size: 17px; margin: 22px 0 8px; border-top: 1px solid var(--line); padding-top: 14px; }
+  .pos { color: var(--gold); font-weight: 700; margin: 0 0 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 8px 0 4px; }
+  th, td { border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; padding: 8px; }
+  th { color: var(--muted); font-weight: 700; font-size: 12px; white-space: nowrap; }
+  td.k { white-space: nowrap; font-weight: 700; width: 92px; }
+  .schools { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 4px; }
+  .school { border: 1px solid var(--line); padding: 12px 14px; background: #fffcf7; }
+  .school h4 { margin: 0 0 6px; font-size: 16px; }
+  .school p { margin: 0; font-size: 14px; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 6px; margin-left: 6px; background: #efe6d6; color: var(--gold); font-weight: 700; }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  li { margin: 4px 0; }
+  .note { color: var(--muted); font-size: 13px; }
+  .conclusion {
+    background: #f8f3ea;
+    border-left: 4px solid var(--red);
+    padding: 12px 14px;
+    margin: 12px 0 0;
+    font-size: 14px;
+  }
+  .conclusion strong { display: block; margin-bottom: 4px; }
+  .srclist { font-size: 14px; margin: 8px 0 0; padding-left: 20px; }
+  .srclist a { color: var(--red); word-break: break-all; }
+  footer.back {
+    margin-top: 26px;
+    color: #b6aaa0;
+    font-size: 13px;
+    text-align: center;
+  }
+  footer.back a { color: #e0d4c8; }
+  @media (max-width: 640px) {
+    .schools { grid-template-columns: 1fr; }
+    h1 { font-size: 24px; }
+    .body { padding: 8px 16px 22px; }
+    header.top { padding: 22px 18px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="eyebrow">중화권 공략 참고 · 시안</div>
+    <h1>천마: 복수자들<br>중화권 공략 정리</h1>
+    <p class="lead">중화권 《개천(開天)》 공략을 천마: 복수자들 기준으로 옮겨 정리한 참고 페이지입니다. 검마·주술마·약호·광승 네 클래스만 다룹니다. 기존 클래스 공략 페이지는 그대로 두고 따로 만들었습니다.</p>
+  </header>
+
+  <nav>
+    <a href="#premise">전제</a>
+    <a href="#common">공통 세팅</a>
+    <a href="#geomma">검마</a>
+    <a href="#jusul">주술마</a>
+    <a href="#yakho">약호</a>
+    <a href="#gwang">광승</a>
+    <a href="#src">출처</a>
+  </nav>
+
+  <div class="warnbox" id="premise">
+    <strong>읽기 전에 — 이 자료의 성격</strong>
+    <p>· 천마: 복수자들은 2026년 12월 24일 한국이 첫 출시입니다. 중화권 선출시가 아닙니다(중화권 매체 글은 한국 출시 소식 번역 수준).</p>
+    <p>· 중화권에서 먼저 나온 것은 같은 회사(레이즈 네트워크)의 《개천(開天, Skyrend)》(2025년 11월 대만·홍콩 선출시)입니다. 시스템과 유파명이 거의 같아(육합독존·검참음양 / 동현·적멸 / 명왕·보리 / 제세·혹심) 그쪽 공략을 옮겼습니다.</p>
+    <p>· 직업 대응: 검마=劍修 · 주술마=道修 · 약호=藥修 · 광승=體修</p>
+    <p>· 훈마(혼마)는 개천에 없는 다섯 번째 직업이라 이 페이지에서 빠졌습니다.</p>
+    <p>· 수치·확률·획득 경로는 한국 서버에서 다를 수 있습니다. 인게임에서 확인할 항목은 <span class="note">■ 확인 필요</span>로 표시했습니다.</p>
+  </div>
+
+  <!-- 공통 -->
+  <section class="class" id="common">
+    <div class="body">
+      <h2>공통 세팅</h2>
+      <p class="pos">모든 클래스에 공통으로 적용되는 개천 공략</p>
+
+      <h3>제련(중국어권: 정련 精煉)</h3>
+      <table>
+        <tr><td class="k">순서</td><td>무기 → 목걸이 → 옥패. 공격 부위부터.</td></tr>
+        <tr><td class="k">초반 목표</td><td>장비 8부위 <b>+2</b>, 총 제련도 <b>40</b>. 한 부위 몰빵보다 여러 부위 +2.</td></tr>
+        <tr><td class="k">판단</td><td>제한 시간에 자주 걸리면 무기, 보스 큰 공격에 눕으면 방어구부터.</td></tr>
+        <tr><td class="k">주의</td><td>장비 교체를 해도 제련 레벨은 계승 → 지금 쓰는 부위부터 올려도 됨.</td></tr>
+        <tr><td class="k">옵션</td><td>'부족 시 귀속 옥수 자동 소모'가 켜져 있으면 옥수를 태웁니다. 제련석만 쓸 거면 끕니다.</td></tr>
+        <tr><td class="k">쿠폰</td><td>카톡 공지 채널 쿠폰 — 초급 제련석 10개 + 보석 제련 선택 2개 (보너스 → 패키지 코드 교환).</td></tr>
+      </table>
+
+      <h3>세팅 속성</h3>
+      <ul>
+        <li><b>공통 우선:</b> 공격·파방·치명.</li>
+        <li><b>명중·회심:</b> 10% 이상 쌓기 전에는 체감이 없어 무과금은 비추.</li>
+        <li> ■ 확인 필요 — 천마에서도 동일한지, 그리고 직업별 세부 수치.</li>
+      </ul>
+
+      <h3>영물(펫) 세팅</h3>
+      <ul>
+        <li><b>출전 3자리</b>(54레벨 개방), 仙·妖·魔 등급을 하나씩 균형 있게. 3마리는 균형 육성, 별 등급·돌파는 주력 한 마리에 몰아줍니다.</li>
+        <li>조력 자리는 별 등급이 낮아도 됩니다(캐르는 재료).</li>
+        <li><b>추천:</b> 금선(주인공 공격·피해 증가, 어느 조합에나) / 뇌진자(광역 제어) / 달기(해제·회복·제어 면역) / 나타(관통 딜) / 두전승불(격비·참살) / 현무(피해 감소·보호막) / 주작(광역 딜)</li>
+        <li><b>조합:</b> 뇌진자+금선+달기(균형) / 주작+현무+나타(PVE) / 두전승불+뇌진자+현무(PVP)</li>
+        <li><b>획득(개천 기준):</b> 나타 첫 결제, 달기 7일 접속, 뇌진자 월정액 — 한국은 다를 수 있음.</li>
+        <li><b>육성:</b> 한 마리에 재료 집중, 레벨업·승급 → 별 등급·돌파. 각성은 하나에 몰빵(나타 먼저).</li>
+      </ul>
+
+      <h3>무공·운용</h3>
+      <ul>
+        <li>스킬 4칸 고정. <b>사냥용과 PVP용을 따로 저장</b>해 두고 바꿔 씁니다.</li>
+        <li>무공 돌파 우선순위는 클래스마다 다릅니다 → 각 클래스 항목 참고.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 검마 -->
+  <section class="class" id="geomma">
+    <div class="body">
+      <h2>검마 <span class="cn">개천: 劍修</span></h2>
+      <p class="pos">근거리 물리 딜 · 장검(PVE) / 노검(PVP)</p>
+
+      <div class="schools">
+        <div class="school">
+          <h4>장검 <span class="tag">藏劍</span></h4>
+          <p>PVE 지속딜·광역. 사냥 위주라면 이쪽.</p>
+        </div>
+        <div class="school">
+          <h4>노검 <span class="tag">怒劍</span></h4>
+          <p>PVP 폭발형. 검을 모아 터뜨리는 운영.</p>
+        </div>
+      </div>
+
+      <h3>장비·속성</h3>
+      <table>
+        <tr><td class="k">체력</td><td>광승의 40% 수준으로 얇음. 자원의 70%는 공격·치명, 30%는 흡혈·보호막 계통에.</td></tr>
+        <tr><td class="k">속성</td><td>물리공격·치명률·치명피해·관통</td></tr>
+        <tr><td class="k">장비 옵션</td><td>'치명 발동 추가 피해', '범위 피해 증가'</td></tr>
+        <tr><td class="k">제련</td><td>무기 → 목걸이 → 옥패. 8부위 +2, 총 제련도 40.</td></tr>
+      </table>
+
+      <h3>무공·운용</h3>
+      <ul>
+        <li>사냥은 장검(광역 지속딜), PVP는 노검(검을 모아 폭발).</li>
+        <li>PVP에서는 후방의 약호·주술마를 노리고 진입 → 폭발 → 빠지기.</li>
+        <li>돌파 우선: 보스 빈틈을 노리는 주력기.</li>
+      </ul>
+
+      <h3>영물</h3>
+      <ul>
+        <li>얇은 생존을 보완: 뇌진자+금선+달기.</li>
+        <li>PVP: 두전승불+뇌진자+현무.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 주술마 -->
+  <section class="class" id="jusul">
+    <div class="body">
+      <h2>주술마 <span class="cn">개천: 道修</span></h2>
+      <p class="pos">원거리 법사 · 적멸(PVP·고과금) / 동현(제어·저과금)</p>
+
+      <div class="schools">
+        <div class="school">
+          <h4>적멸 <span class="tag">寂滅</span></h4>
+          <p>순수 딜. 양음 암경을 폭발시키는 고과금 유파.</p>
+        </div>
+        <div class="school">
+          <h4>동현 <span class="tag">洞玄</span></h4>
+          <p>제어·보조. 저과금 유파.</p>
+        </div>
+      </div>
+
+      <h3>장비·속성</h3>
+      <table>
+        <tr><td class="k">속성</td><td>적멸 = 법공·법치명·마반무시 / 동현 = 제어 시간·명중·쿨감</td></tr>
+        <tr><td class="k">장비 옵션</td><td>적멸 = 스킬 피해 증가 / 동현 = 쿨감</td></tr>
+        <tr><td class="k">제련</td><td>무기 → 목걸이 → 옥패. 8부위 +2, 총 제련도 40.</td></tr>
+      </table>
+
+      <h3>무공·운용</h3>
+      <ul>
+        <li>사냥은 광역기 위주, PVP는 적멸로 제어 후 폭발.</li>
+        <li>돌진 직업이 붙으면 순간이동으로 벌리기.</li>
+        <li>돌파 우선: 반복 사냥에 쓰는 공격기.</li>
+      </ul>
+
+      <h3>영물</h3>
+      <ul>
+        <li>부족한 폭발 보완: 나타 같은 공격형 + 금선. 추천 뇌진자+금선+달기.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 약호 -->
+  <section class="class" id="yakho">
+    <div class="body">
+      <h2>약호 <span class="cn">개천: 藥修</span></h2>
+      <p class="pos">회복·보조 · 제세(힐 전용) / 혹심(힐+딜)</p>
+
+      <div class="schools">
+        <div class="school">
+          <h4>제세 <span class="tag">濟世</span></h4>
+          <p>힐 전용.</p>
+        </div>
+        <div class="school">
+          <h4>혹심 <span class="tag">惑心</span></h4>
+          <p>힐 + 독·디버프 딜.</p>
+        </div>
+      </div>
+
+      <h3>장비·속성</h3>
+      <table>
+        <tr><td class="k">속성</td><td>제세 = 치유량·보호막·치료 치명 / 혹심 = 법공·독 지속</td></tr>
+        <tr><td class="k">장비 옵션</td><td>제세 = 치료 치명 / 혹심 = 법공. 쿨감·버프 시간도 유효.</td></tr>
+        <tr><td class="k">자원(개천)</td><td>제세 80% 치료 / 혹심 50% 치료 + 50% 독</td></tr>
+      </table>
+
+      <h3>무공·운용</h3>
+      <ul>
+        <li>제세는 회복·보호막, 혹심은 독·디버프.</li>
+        <li>PVP에서는 후방에서 침묵으로 상대 주력 스킬 차단, 디버프 해제.</li>
+        <li>돌파 우선: 파티 회복기.</li>
+      </ul>
+
+      <h3>영물</h3>
+      <ul>
+        <li>딜 보완 나타 + 힐 강화 달기 + 금선.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 광승 -->
+  <section class="class" id="gwang">
+    <div class="body">
+      <h2>광승 <span class="cn">개천: 體修</span></h2>
+      <p class="pos">근거리 탱커 · 명왕(부탱+딜) / 보리(메인탱·버프)</p>
+
+      <div class="schools">
+        <div class="school">
+          <h4>명왕 <span class="tag">明王</span></h4>
+          <p>부탱 + 딜.</p>
+        </div>
+        <div class="school">
+          <h4>보리 <span class="tag">菩提</span></h4>
+          <p>메인탱·버프.</p>
+        </div>
+      </div>
+
+      <h3>장비·속성</h3>
+      <table>
+        <tr><td class="k">속성</td><td>명왕 = 방어·인내·물공 / 보리 = 체력·방어·방막</td></tr>
+        <tr><td class="k">장비 옵션</td><td>명왕 = 방막 반격 / 보리 = 피해 감소</td></tr>
+      </table>
+
+      <h3>무공·운용</h3>
+      <ul>
+        <li>도발·광역 도발, 보호막, 디버프 면역 패시브.</li>
+        <li>PVP: 전열에서 후열을 보호하고 적 핵심을 제한.</li>
+        <li>돌파 우선: 전열 방어기.</li>
+      </ul>
+
+      <h3>영물</h3>
+      <ul>
+        <li>딜·회복 보완: PVE 주작+현무+나타 / PVP 두전승불+뇌진자+현무.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 출처 -->
+  <section class="class" id="src">
+    <div class="body">
+      <h2>출처</h2>
+      <p class="note">중화권 《개천(開天)》 공략 원문입니다. 천마: 복수자들 한국 서버와 수치가 다를 수 있습니다.</p>
+      <ul class="srclist">
+        <li><a href="https://www.oslink.io/tw/blog/guide/kaitian-class-guide.html" target="_blank" rel="noopener">OSLink 開天 職業培養指南</a></li>
+        <li><a href="https://www.ldplayer.tw/blog/kaitian-class-guide.html" target="_blank" rel="noopener">LDPlayer 開天 職業·流派</a></li>
+        <li><a href="https://www.ldplayer.tw/blog/kaitian-pet-guide.html" target="_blank" rel="noopener">LDPlayer 開天 靈寵</a></li>
+        <li><a href="https://1p2pstart.tw/963.html" target="_blank" rel="noopener">打寶夥伴 직업 해설</a></li>
+        <li><a href="https://www.game735.com/thread-444103-1-1.html" target="_blank" rel="noopener">Game735 70레벨 자원 운용</a></li>
+        <li><a href="https://www.game735.com/thread-443961-1-1.html" target="_blank" rel="noopener">Game735 초보자 입문</a></li>
+        <li><a href="https://www.youtube.com/watch?v=adFVZlJA9wE" target="_blank" rel="noopener">打寶夥伴 유튜브 영상</a></li>
+        <li><a href="https://www.4gamers.com.tw/saged/detail/6gx0emr7eew3g5" target="_blank" rel="noopener">4Gamers 阿翊 전칠일 충방</a></li>
+      </ul>
+      <p class="note">한국 출시 전 정리글(공식 직업 표기, 카톡 쿠폰, 제련 옵션 안내 등)은 사전 정리 자료를 참고했습니다.</p>
+    </div>
+  </section>
+
+  <footer class="back">
+    <p><a href="index.html">← 기존 클래스 공략 페이지로 돌아가기</a></p>
+  </footer>
+</div>
+</body>
+</html>
