@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>천마: 복수자들 방송 기획안</title>
+<title>천마: 복수자들 다섯 클래스 공략</title>
 <style>
   :root {
     --ink: #1c1916;
@@ -173,6 +173,54 @@
   .video iframe { display: block; width: 100%; aspect-ratio: 16 / 9; border: 0; }
   .video p { color: #d9cfc3; font-size: 12px; margin: 0; padding: 8px 10px 10px; }
   a.out { color: var(--red); }
+  .lab-banner {
+    display: grid;
+    grid-template-columns: 1fr 27%;
+    align-items: stretch;
+    width: 100%;
+    margin: 0 0 16px;
+    overflow: hidden;
+    border-radius: 16px;
+    border: 1px solid #3a322c;
+    background: #0a1220;
+  }
+  .lab-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+    object-position: center center;
+  }
+  .lab-banner .member-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    padding: 8px 10px;
+    text-decoration: none;
+    text-align: center;
+    color: #f6ebd4;
+    background: linear-gradient(#6b3f24, #3d2416);
+    border-left: 2px solid #2a160e;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+  .lab-banner .member-cta:hover { filter: brightness(1.08); }
+  .lab-banner .member-cta strong { font-size: clamp(13px, 2.2vw, 18px); }
+  .lab-banner .member-cta span { font-size: clamp(11px, 1.7vw, 14px); color: #f0d2a8; }
+  .lab-banner .member-cta .alarm { font-size: clamp(11px, 1.5vw, 13px); white-space: nowrap; }
+  @media (max-width: 640px) {
+    .lab-banner { grid-template-columns: 1fr; }
+    .lab-banner .member-cta {
+      padding: 14px 12px;
+      border-left: 0;
+      border-top: 2px solid #2a160e;
+      gap: 6px;
+    }
+    .lab-banner .member-cta strong { font-size: 16px; }
+    .lab-banner .member-cta span { font-size: 13px; }
+  }
   @media (max-width: 720px) {
     .schools, .videos { grid-template-columns: 1fr; }
     .body { padding: 8px 14px 22px; }
@@ -186,8 +234,15 @@
 </head>
 <body>
 <div class="wrap">
+  <div class="lab-banner">
+    <img src="images/lab-banner.jpg?v=4" alt="도건 린클 연구소">
+    <a class="member-cta" href="https://www.youtube.com/channel/UCk6f0jViRYWOi5BcHaDLZXQ/join" target="_blank" rel="noopener">
+      <strong>도건형 커피값 투척</strong>
+      <span>+멤버쉽가입 여기클릭</span>
+      <span class="alarm">구독 좋아요 알람설정!</span>
+    </a>
+  </div>
   <header class="top">
-    <div class="eyebrow">방송 기획안</div>
     <h1>천마: 복수자들<br>다섯 클래스 공략</h1>
     <p class="lead">다섯 클래스의 스킬 계수, 스킬 구성, 연속기, 유파를 모아 보여주는 페이지입니다. 스킬 계수값(%)의 앞숫자는 초기, 뒷숫자는 만렙 효과입니다.</p>
   </header>
